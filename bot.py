@@ -998,3 +998,10 @@ async def autopost():
 @autopost.before_loop
 async def _wait_ready():
     await bot.wait_until_ready()
+
+
+if __name__ == "__main__":
+    token = os.environ.get("DISCORD_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("DISCORD_TOKEN environment variable is required")
+    bot.run(token)
